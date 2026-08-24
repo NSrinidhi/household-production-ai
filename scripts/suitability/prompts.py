@@ -57,18 +57,20 @@ def system_prompt(rubric_text: str) -> list[dict]:
 
 
 def user_prompt(activity: Activity) -> str:
-    """The per-activity turn. Everything volatile lives here."""
+    """The per-activity turn. Everything volatile lives here.
+
+    The activity is presented with nothing but its official ATUS code and
+    label. In particular the roster's `notes` column is NOT injected: those
+    notes are researcher bookkeeping, and several of them state what score is
+    expected. Feeding them to the coder would prime the measurement and would
+    pre-answer questions the design exists to test (CLAUDE.md §4.4, §4.5).
+    """
     lines = [
         "Code the following ATUS Tier 2 activity.",
         "",
         f"ATUS Tier 1 major category: {activity.tier1_code} {activity.tier1_label}",
         f"ATUS Tier 2 code:           {activity.tier2_code}",
         f"ATUS Tier 2 activity:       {activity.tier2_label}",
-    ]
-    if activity.notes:
-        lines += ["", f"Roster note (context only, not a hint about the answer): {activity.notes}"]
-
-    lines += [
         "",
         "Remember that this is a Tier 2 code and therefore bundles several "
         "Tier 3 sub-activities with different suitabilities. Enumerate them, "

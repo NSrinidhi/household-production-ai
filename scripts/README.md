@@ -50,8 +50,8 @@ python scripts/score_suitability.py
 python scripts/score_suitability.py --live --transport sequential --only 0201 0202 0209 --replicates 3
 ```
 
-**3. Full run** over the household-production block, via the Batches API
-(half price, results usually well inside an hour):
+**3. Full run** — all 94 real activity codes, via the Batches API (half price,
+results usually well inside an hour):
 
 ```bash
 python scripts/score_suitability.py --live --transport batch
@@ -62,6 +62,48 @@ python scripts/score_suitability.py --live --transport batch
 ```bash
 python scripts/aggregate_scores.py
 ```
+
+**5. Validate.**
+
+```bash
+python scripts/validate_scores.py
+```
+
+---
+
+## Validation
+
+`validate_scores.py` runs **pre-registered** construct-validity checks defined
+in [`suitability/validity.py`](suitability/validity.py) — written before any
+scores existed, which the git history proves. It tests whether the instrument
+behaves like a measure of technical suitability at all:
+
+- **Internal consistency.** $S_j$ should be strongly negatively rank-correlated
+  with `physical_execution_share` and positively with `share_addressable`. If
+  those are near zero, the coder is not using the mechanism the rubric asks for.
+  $S_j$ vs $\beta_j$ should be strongly positive — the continuous score and the
+  label aggregation are two routes to one construct.
+- **Group separation.** Five a-priori groupings (information/coordination,
+  physical maintenance, direct care, embodied/intrinsic, waiting), grouped by
+  the mechanism expected to govern suitability rather than by ATUS major
+  category. Similar activities should score similarly, and
+  information/coordination should sit clearly on top.
+- **Nine pairwise ordinal predictions** — `0209 > 0201`, `0702 > 0202`,
+  `1001 > 0204`, and so on. Each pair is comparable in kind but differs in the
+  symbolic/physical mix, so an obvious-for-other-reasons pair doesn't
+  accidentally pass.
+- **Split-half reliability** across odd and even replicates.
+- **Within-major spread**, as a Tier 2 bundling diagnostic: high variance
+  inside one ATUS major is the signature of heterogeneous bundles, and flags
+  which codes deserve a Tier 3 pass.
+
+Exits nonzero if any pairwise prediction fails. A failure is a finding about
+the instrument — don't retune the rubric until it passes and then report the
+passing run. If you do revise, say so and re-run the whole coding.
+
+This is a check on the *instrument*, not on the project's empirical questions.
+Nothing here predicts whether uptake tracks suitability or how gains are
+distributed; CLAUDE.md §4.4 stands.
 
 ---
 
@@ -87,6 +129,19 @@ two coders inside one column. The workload (rating household chores) carries
 essentially no refusal risk, and a refusal is recorded as a failed call rather
 than retried on another model.
 
+**The whole lexicon is scored raw, and nothing is collapsed.** The default
+scope is `all_activities` — all 94 Tier 2 codes an ATUS respondent can spend
+time on, one row each. Travel (`--scope with_travel`) and the 50xx data codes
+(`everything`) are the only exclusions, and data codes are not activities.
+Restricting to the household block would be a researcher judgment applied
+*before* measurement, and it would remove the contrast the validity checks
+need; `--scope household` exists as a post-hoc analysis filter instead.
+
+**The activity is presented to the coder with nothing but its official ATUS
+code and label.** The roster's `notes` column is researcher bookkeeping and is
+deliberately *not* injected into the prompt. Any hint about the expected
+answer would prime the measurement.
+
 **The rubric is a data file, not a string literal.** `coding/rubric.md` is
 loaded verbatim as the system prompt and its SHA-256 goes on every output row.
 Edit the markdown; never edit a copy of the rubric in Python.
@@ -105,9 +160,11 @@ collapse the potential/realized decomposition. See `coding/rubric.md` §3.
 
 ## Two things to fix before these scores go anywhere
 
-**1. The roster is unverified.** `coding/atus_tier2_roster.csv` was entered by
-hand and every row is marked `verified=no`. The 18xx travel block in particular
-is uncertain. Reconcile it before use:
+**1. The roster is unverified.** `coding/atus_tier2_roster.csv` is a flat dump
+of the lexicon at Tier 2 — one row per code, nothing merged or collapsed — but
+it was typed by hand rather than downloaded, so every row is marked
+`verified=no`. The risk is transcription error (a wrong label, a missing code;
+`1818` may actually be `1817`), not restructuring. Reconcile before use:
 
 ```bash
 python scripts/fetch_atus_lexicon.py --download --check

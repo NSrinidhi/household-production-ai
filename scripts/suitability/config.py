@@ -50,21 +50,39 @@ ALL_SCOPES = (
 )
 
 SCOPE_PRESETS = {
-    # Default. Majors 02, 03, 07, 08, 09, 10, 16 — own-household production,
-    # consumer purchases, service use, and coordination.
-    "household": ("household_production",),
-    # Adds volunteer work and care for nonhousehold members.
-    "nonmarket": ("household_production", "nonmarket_other"),
-    # Everything an ATUS respondent can spend time on except travel codes and
-    # the 50xx data codes, which are not activities.
+    # DEFAULT. Every Tier 2 code an ATUS respondent can actually spend time
+    # on, scored raw with no collapsing. Excludes only the 18xx travel block
+    # and the 50xx data codes ("gap/can't remember" is not an activity).
+    #
+    # Scoring the whole lexicon rather than a household subset is deliberate:
+    # restricting to household_production would be a researcher judgment
+    # applied before measurement, and it would remove the contrast — office
+    # work, leisure, personal care — that the construct-validity checks in
+    # scripts/validate_scores.py need in order to say anything.
     "all_activities": (
         "household_production",
         "nonmarket_other",
         "personal_or_leisure",
         "market_work",
     ),
-    # Literally every Tier 2 row in the roster. Almost certainly not what you
-    # want — data codes are not activities and cannot be scored.
+    # Majors 02, 03, 07, 08, 09, 10, 16 — own-household production, consumer
+    # purchases, service use, coordination. A post-hoc filter for analysis,
+    # not a sampling frame for coding.
+    "household": ("household_production",),
+    # Adds volunteer work and care for nonhousehold members.
+    "nonmarket": ("household_production", "nonmarket_other"),
+    # Adds the travel block. Travel is real time use and scores as a useful
+    # low-suitability anchor, but the 18xx labels are the least verified rows
+    # in the roster.
+    "with_travel": (
+        "household_production",
+        "nonmarket_other",
+        "personal_or_leisure",
+        "market_work",
+        "travel",
+    ),
+    # Literally every row, data codes included. Almost certainly not what you
+    # want — data codes are not activities and cannot be coherently scored.
     "everything": ALL_SCOPES,
 }
 
@@ -104,8 +122,8 @@ class RunConfig:
     max_tokens: int = DEFAULT_MAX_TOKENS
     replicates: int = DEFAULT_REPLICATES
 
-    scope_preset: str = "household"
-    scopes: tuple[str, ...] = field(default_factory=lambda: SCOPE_PRESETS["household"])
+    scope_preset: str = "all_activities"
+    scopes: tuple[str, ...] = field(default_factory=lambda: SCOPE_PRESETS["all_activities"])
 
     # Ordered list of Tier 2 codes; empty means "whatever the scope selects".
     only_codes: tuple[str, ...] = ()

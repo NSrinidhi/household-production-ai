@@ -46,9 +46,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     p.add_argument(
         "--scope",
-        default="household",
+        default="all_activities",
         choices=sorted(config.SCOPE_PRESETS),
-        help="which slice of the ATUS lexicon to score (default: household)",
+        help=(
+            "which slice of the ATUS lexicon to score "
+            "(default: all_activities — every real activity code, no collapsing)"
+        ),
     )
     p.add_argument(
         "--only",

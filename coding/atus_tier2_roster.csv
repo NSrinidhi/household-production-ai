@@ -13,7 +13,7 @@ tier2_code,tier1_code,tier1_label,tier2_label,scope,verified,notes
 0206,02,Household Activities,Animals and Pets,household_production,no,
 0207,02,Household Activities,Vehicles,household_production,no,
 0208,02,Household Activities,"Appliances, Tools, and Toys",household_production,no,
-0209,02,Household Activities,Household Management,household_production,no,"Planning/organizing/financial mgmt; expected high S_j"
+0209,02,Household Activities,Household Management,household_production,no,
 0299,02,Household Activities,"Household Activities, n.e.c.",household_production,no,
 0301,03,Caring For and Helping Household Members,Caring For and Helping Household Children,household_production,no,
 0302,03,Caring For and Helping Household Members,Activities Related to Household Children's Education,household_production,no,
@@ -38,7 +38,7 @@ tier2_code,tier1_code,tier1_label,tier2_label,scope,verified,notes
 0604,06,Education,Registration/Administrative Activities,personal_or_leisure,no,
 0699,06,Education,"Education, n.e.c.",personal_or_leisure,no,
 0701,07,Consumer Purchases,"Shopping (Store, Telephone, Internet)",household_production,no,
-0702,07,Consumer Purchases,Comparison Shopping,household_production,no,"Information search; expected high S_j"
+0702,07,Consumer Purchases,Comparison Shopping,household_production,no,
 0703,07,Consumer Purchases,Security Procedures Related to Consumer Purchases,household_production,no,
 0799,07,Consumer Purchases,"Consumer Purchases, n.e.c.",household_production,no,
 0801,08,Professional and Personal Care Services,Childcare Services,household_production,no,
@@ -50,16 +50,16 @@ tier2_code,tier1_code,tier1_label,tier2_label,scope,verified,notes
 0807,08,Professional and Personal Care Services,Veterinary Services (excluding Grooming),household_production,no,
 0808,08,Professional and Personal Care Services,Security Procedures Related to Professional and Personal Care Services,household_production,no,
 0899,08,Professional and Personal Care Services,"Professional and Personal Care Services, n.e.c.",household_production,no,
-0901,09,Household Services,Using Interior Cleaning Services,household_production,no,"Market substitute X_ij"
-0902,09,Household Services,Using Meal Preparation Services,household_production,no,"Market substitute X_ij"
-0903,09,Household Services,Using Clothing Repair and Cleaning Services,household_production,no,"Market substitute X_ij"
+0901,09,Household Services,Using Interior Cleaning Services,household_production,no,
+0902,09,Household Services,Using Meal Preparation Services,household_production,no,
+0903,09,Household Services,Using Clothing Repair and Cleaning Services,household_production,no,
 0904,09,Household Services,Waiting Associated with Using Household Services,household_production,no,
-0905,09,Household Services,"Using Home Maintenance, Repair, Decoration, and Construction Services",household_production,no,"Market substitute X_ij"
+0905,09,Household Services,"Using Home Maintenance, Repair, Decoration, and Construction Services",household_production,no,
 0906,09,Household Services,Using Pet Services (excluding Veterinary Services),household_production,no,
 0907,09,Household Services,Using Lawn and Garden Services,household_production,no,
 0908,09,Household Services,Using Vehicle Maintenance and Repair Services,household_production,no,
 0999,09,Household Services,"Household Services, n.e.c.",household_production,no,
-1001,10,Government Services and Civic Obligations,Using Government Services,household_production,no,"Administrative burden; feeds Delta M_ij"
+1001,10,Government Services and Civic Obligations,Using Government Services,household_production,no,
 1002,10,Government Services and Civic Obligations,Civic Obligations and Participation,household_production,no,
 1003,10,Government Services and Civic Obligations,Waiting Associated with Government Services or Civic Obligations,household_production,no,
 1004,10,Government Services and Civic Obligations,Security Procedures Related to Government Services or Civic Obligations,household_production,no,
@@ -90,7 +90,7 @@ tier2_code,tier1_code,tier1_label,tier2_label,scope,verified,notes
 1506,15,Volunteer Activities,Public Health and Safety Activities,nonmarket_other,no,
 1507,15,Volunteer Activities,Waiting Associated with Volunteer Activities,nonmarket_other,no,
 1599,15,Volunteer Activities,"Volunteer Activities, n.e.c.",nonmarket_other,no,
-1601,16,Telephone Calls,Telephone Calls (to or from),household_production,no,"Coordination; feeds the planning-and-coordination gender hypothesis"
+1601,16,Telephone Calls,Telephone Calls (to or from),household_production,no,
 1602,16,Telephone Calls,Waiting Associated with Telephone Calls,household_production,no,
 1699,16,Telephone Calls,"Telephone Calls, n.e.c.",household_production,no,
 1801,18,Traveling,Travel Related to Personal Care,travel,no,"Tier 1 = 18 block needs verification against the official lexicon"
