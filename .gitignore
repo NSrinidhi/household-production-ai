@@ -1,0 +1,25 @@
+# --- LaTeX build artifacts ---
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# --- Data ---
+# Raw extracts are re-derivable by scripts/; never committed.
+data/raw/*
+!data/raw/.gitignore
+
+# API call logs may be large; the aggregated outputs are what get committed.
+data/derived/*.jsonl
