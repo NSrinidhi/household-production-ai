@@ -25,6 +25,10 @@ required before a single request is issued.
 | `rationale`, `illustrative_subactivities` | The written coding decision, per CLAUDE.md §6. |
 | `rubric_sha256` | Which version of `coding/rubric.md` produced this score. |
 
+See [`docs/suitability-decisions.md`](../docs/suitability-decisions.md) for why
+the pipeline is built this way, what went wrong getting here, and what to
+scrutinise when reviewing it.
+
 The per-call log (`data/derived/suitability_raw.jsonl`, gitignored) holds every
 replicate's full response. That is the file to read when a score looks wrong.
 
