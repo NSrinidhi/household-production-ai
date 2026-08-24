@@ -1,0 +1,22 @@
+{
+  "lexicon_year": 2025,
+  "retrieved": "2026-08-23",
+  "sources": [
+    {
+      "url": "https://www.bls.gov/tus/lexicons/lexiconnoex2025.pdf",
+      "file": "lexiconnoex2025.pdf",
+      "sha256": "b0a93e6b88daccf4344d4312f475a43ce3125f4f67d45ae43778ee5d57d39514"
+    },
+    {
+      "url": "https://www.bls.gov/tus/lexicons/lexiconwex2025.xls",
+      "file": "lexiconwex2025.xls",
+      "sha256": "5b2802bf2f7a403f0a62fe9beb2dc64cff1e463489080795f551cf373ce7315b"
+    }
+  ],
+  "counts": {
+    "tier1_majors": 18,
+    "tier2_codes": 110,
+    "tier3_codes": 465
+  },
+  "note": "Rebuild with: python scripts/fetch_atus_lexicon.py --download --rebuild"
+}

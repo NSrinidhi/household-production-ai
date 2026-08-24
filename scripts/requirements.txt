@@ -1,1 +1,6 @@
 anthropic>=1.0
+
+# Optional: cross-checks the lexicon PDF parse against the BLS Excel file in
+# scripts/fetch_atus_lexicon.py. The lexicon is .xls (BIFF), which openpyxl
+# cannot read. Without it the PDF parse stands alone.
+xlrd>=2.0

@@ -87,7 +87,7 @@ Eloundou et al. score a discrete label per task. This project scores $S_j$
 
 **Grain.** Eloundou et al. score O*NET Detailed Work Activities, which are
 narrow. This instrument scores ATUS Tier 2 activities, which are *not* narrow
-— Tier 2 `0202 Food and Drink Preparation, Presentation, and Clean-up` bundles
+— Tier 2 `0202 Food & Drink Prep., Presentation, & Clean-up` bundles
 menu planning (highly suitable), shopping-list construction (highly suitable),
 knife work (not at all suitable), and loading a dishwasher (not at all
 suitable) into one code. A binary label on such a bundle discards most of the
@@ -149,7 +149,7 @@ otherwise, each call reports the bundle's internal structure explicitly:
 - `share_of_activity_addressable_0_100` — of the *time* typically spent in
   this Tier 2 code, what percentage sits in sub-activities an LLM could
   substantially compress? This is where the bundling shows up. For
-  `0202 Food and Drink Preparation`, planning and list-making are a small
+  `0202 Food & Drink Prep.`, planning and list-making are a small
   share of the time; chopping and cleaning are most of it.
 - `physical_execution_share_0_100` — what percentage of the time is
   irreducibly physical? In household production this is usually the binding

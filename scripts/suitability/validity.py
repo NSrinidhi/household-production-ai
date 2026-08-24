@@ -72,11 +72,14 @@ GROUPS: dict[str, tuple[str, ...]] = {
         "1301",  # Participating in Sports, Exercise, or Recreation
     ),
     # Time spent in situ. An LLM may prevent the wait; it cannot compress it.
+    # These are every Tier 2 code in the 2025 lexicon whose label begins
+    # "Waiting Associated with".
     "waiting": (
-        "0904",  # Waiting Associated with Using Household Services
-        "1003",  # Waiting Associated with Government Services
-        "1102",  # Waiting Associated with Eating and Drinking
-        "1205",  # Waiting Associated with Socializing
+        "1003",  # Waiting Associated w/Govt Svcs or Civic Obligations
+        "1102",  # Waiting associated with eating & drinking
+        "1205",  # Waiting Associated with Socializing, Relaxing, and Leisure
+        "1303",  # Waiting Associated with Sports, Exercise, & Recreation
+        "1507",  # Waiting Associated with Volunteer Activities
         "1602",  # Waiting Associated with Telephone Calls
     ),
 }
@@ -107,12 +110,12 @@ class Prediction:
 # is obvious for a reason other than suitability tests nothing.
 PREDICTIONS: tuple[Prediction, ...] = (
     Prediction("0209", "0201", "Household management is planning; housework is scrubbing."),
-    Prediction("0702", "0202", "Comparison shopping is information search; cooking is knife work."),
+    Prediction("0702", "0202", "Researching purchases is information search; cooking is knife work."),
     Prediction("0802", "0205", "Banking is document and form work; gardening is not."),
     Prediction("1001", "0204", "Navigating government services is text; exterior repair is physical."),
     Prediction("0603", "0301", "Homework is symbolic output; child care is presence."),
     Prediction("0803", "0207", "Legal services are drafting-heavy; vehicle work is manual."),
-    Prediction("0209", "0904", "Management is compressible; waiting for a service is not."),
+    Prediction("0209", "1102", "Management is compressible; waiting for a table is time in situ."),
     Prediction("0604", "0102", "Registration is form-filling; grooming is bodily."),
     Prediction("0504", "1101", "Job search is drafting and search; eating is not a task to speed up."),
 )

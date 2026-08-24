@@ -50,7 +50,7 @@ python scripts/score_suitability.py
 python scripts/score_suitability.py --live --transport sequential --only 0201 0202 0209 --replicates 3
 ```
 
-**3. Full run** — all 94 real activity codes, via the Batches API (half price,
+**3. Full run** — all 90 real activity codes, via the Batches API (half price,
 results usually well inside an hour):
 
 ```bash
@@ -130,7 +130,7 @@ essentially no refusal risk, and a refusal is recorded as a failed call rather
 than retried on another model.
 
 **The whole lexicon is scored raw, and nothing is collapsed.** The default
-scope is `all_activities` — all 94 Tier 2 codes an ATUS respondent can spend
+scope is `all_activities` — all 90 Tier 2 codes an ATUS respondent can spend
 time on, one row each. Travel (`--scope with_travel`) and the 50xx data codes
 (`everything`) are the only exclusions, and data codes are not activities.
 Restricting to the household block would be a researcher judgment applied
@@ -158,28 +158,46 @@ collapse the potential/realized decomposition. See `coding/rubric.md` §3.
 
 ---
 
-## Two things to fix before these scores go anywhere
+## Where the roster comes from
 
-**1. The roster is unverified.** `coding/atus_tier2_roster.csv` is a flat dump
-of the lexicon at Tier 2 — one row per code, nothing merged or collapsed — but
-it was typed by hand rather than downloaded, so every row is marked
-`verified=no`. The risk is transcription error (a wrong label, a missing code;
-`1818` may actually be `1817`), not restructuring. Reconcile before use:
+`coding/atus_tier2_roster.csv` is generated, not written. Rebuild it with:
 
 ```bash
-python scripts/fetch_atus_lexicon.py --download --check
+python scripts/fetch_atus_lexicon.py --download --rebuild --check
 ```
 
-The default lexicon URL in that script is also unverified — check
-<https://www.bls.gov/tus/lexicons.htm> and pass `--url`. `score_suitability.py`
-prints a warning whenever unverified codes are in scope.
+That pulls two files from BLS into `data/raw/` (gitignored) and cross-checks
+them against each other:
 
-**2. Tier 2 is a coarse grain for this question.** CLAUDE.md §6 specifies a
+- **`lexiconnoex2025.pdf`** — the lexicon proper, parsed with `pdftotext
+  -table`. Plain `-layout` drifts between pages, putting Tier 2 codes at
+  column 0 on some and column 18 on others; `-table` renders the three tiers
+  at fixed indents (0 / 18 / 32). This supplies the Tier 2 **labels**.
+- **`lexiconwex2025.xls`** — every 6-digit code, one per row. Truncating to
+  four digits gives the Tier 2 code **set** independently of PDF layout.
+
+The script refuses to write a roster if the two disagree. The XLS cross-check
+needs `xlrd` (`.xls`, not `.xlsx`, so openpyxl won't do it); without it the
+PDF parse stands alone.
+
+The 2025 lexicon has **17 first-tier categories** (majors 01–16 and 18, plus
+the 50xx data codes), **110 Tier 2 codes**, and **465 Tier 3 codes**. Of the
+110, 90 are real activities — the rest are the 18 travel codes and 2 data
+codes. Retrieval date, source URLs, and SHA-256 of each source file are
+recorded in `coding/atus_tier2_roster.provenance.json`.
+
+**Tier 2 is not 110 distinct chores.** Every major ends in a `99` "n.e.c."
+residual, and six codes are "Waiting Associated with …". Those are lexicon
+bookkeeping. They are scored anyway — silently dropping them would be a
+judgment applied before measurement — but expect them at the floor, and treat
+a high score on one as a signal something is wrong.
+
+**Tier 2 is also a coarse grain for this question.** CLAUDE.md §6 specifies a
 hybrid Tier 2 / Tier 3 rule for the ~24-item task roster, and the reason shows
-up immediately here: `0202 Food and Drink Preparation, Presentation, and
-Clean-up` bundles menu planning (very suitable) with knife work and dishwasher
-loading (not at all). A single score for that bundle is a time-weighted average
-of things that should be scored apart.
+up immediately here: `0202 Food & Drink Prep., Presentation, & Clean-up`
+bundles menu planning (very suitable) with knife work and dishwasher loading
+(not at all). A single score for that bundle is a time-weighted average of
+things that should be scored apart.
 
 The pipeline mitigates this rather than solving it — every call reports
 `share_of_activity_addressable_0_100`, `physical_execution_share_0_100`, and the
