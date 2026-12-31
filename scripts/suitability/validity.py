@@ -36,7 +36,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
     # Should score highest: the work is symbolic and the output is text.
     "information_coordination": (
         "0209",  # Household Management
-        "0702",  # Comparison Shopping
+        "0702",  # Researching Purchases
         "0802",  # Financial Services and Banking
         "0803",  # Legal Services
         "1001",  # Using Government Services
