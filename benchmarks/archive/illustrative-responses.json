@@ -1,0 +1,40 @@
+[
+  {
+    "activity": "0201",
+    "illustrative_only": true,
+    "response": {
+      "time_reduction_ge_50pct": false,
+      "eloundou_label": "E0",
+      "suitability_0_100": 4,
+      "share_of_activity_addressable_0_100": 8,
+      "physical_execution_share_0_100": 92,
+      "binding_constraint": "physical_execution",
+      "illustrative_subactivities": [
+        "Vacuuming floors",
+        "Cleaning bathrooms",
+        "Doing laundry"
+      ],
+      "rationale": "In an illustrative hour, about 55 minutes require handling clothes or cleaning surfaces. Even halving the remaining five minutes of planning saves only about two and a half minutes.",
+      "confidence_0_100": 84
+    }
+  },
+  {
+    "activity": "0209",
+    "illustrative_only": true,
+    "response": {
+      "time_reduction_ge_50pct": true,
+      "eloundou_label": "E2",
+      "suitability_0_100": 54,
+      "share_of_activity_addressable_0_100": 75,
+      "physical_execution_share_0_100": 0,
+      "binding_constraint": "tool_integration",
+      "illustrative_subactivities": [
+        "Coordinating household schedules",
+        "Organizing household records",
+        "Planning a household budget"
+      ],
+      "rationale": "Suppose 45 of 60 minutes go to retrieving records, drafting updates and reconciling schedules. Cutting that portion by 72% saves about 32 minutes overall. That requires access to calendars and documents, and the remaining decisions still need human review.",
+      "confidence_0_100": 52
+    }
+  }
+]

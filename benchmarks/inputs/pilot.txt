@@ -1,0 +1,24 @@
+020901|12|Pay bills, maintain a budget, file tax forms, or match receipts to statements.
+020201|6|Prepare ingredients, cook a meal, pack lunches, or make drinks. Meal planning is coded separately.
+030108|16|Arrange play dates, register a child for activities, pack their bag, or organize their closet.
+020701|11|Change oil, check tire pressure, replace a bicycle chain, or charge a battery yourself.
+020902|13|Plan meals or trips, write shopping lists, assign chores, carry in groceries, or pack belongings.
+070201|34|Look up availability, read reviews, or compare prices across sellers.
+020101|5|Vacuum, dust, change bedding, or tidy rooms.
+020102|5|Sort, wash, dry, fold, and put away laundry.
+020103|5|Mend garments or alter textiles.
+020104|6|Store groceries, pack away decorations or move items into storage.
+020202|6|Set a table or serve a prepared meal.
+020203|6|Wash dishes and clean up after preparing or eating food.
+020903|13|Sort physical mail, address envelopes, or write personal cards.
+020904|13|Read and send personal electronic messages or organize an inbox.
+020905|14|Maintain smoke detectors, secure doors, or set alarms.
+030101|14|Dress, feed, or bathe a child in the household.
+030102|15|Read a book aloud with a child.
+030103|15|Play games or engage in pretend play together.
+030109|16|Watch over a child as the primary activity.
+070101|33|Select and buy groceries.
+070104|33|Browse or purchase clothes, books or equipment.
+020801|11|Set up or repair appliances, tools, or toys yourself.
+020501|9|Tend plants, maintain a garden, or care for the lawn.
+020302|7|Assemble, build or repair furniture.

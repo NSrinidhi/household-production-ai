@@ -1,0 +1,25 @@
+code,activity,examples,source,review_first,post_min,within_parent_pct,atlas_us_pct
+020901,Financial management,"Pay bills, maintain a budget, file tax forms, or match receipts to statements.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=12,True,1.7202266,14.5857397,0.6113000
+020201,Food and drink preparation,"Prepare ingredients, cook a meal, pack lunches, or make drinks. Meal planning is coded separately.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=6,True,32.0531310,79.1224957,2.7373000
+030108,Organization & planning for hh children,"Arrange play dates, register a child for activities, pack their bag, or organize their closet.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=16,True,0.3188018,1.5770914,0.5251000
+020701,Vehicle repair and maintenance (by self),"Change oil, check tire pressure, replace a bicycle chain, or charge a battery yourself.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=11,True,2.0930625,99.2051895,2.3853000
+020902,Household & personal organization and planning,"Plan meals or trips, write shopping lists, assign chores, carry in groceries, or pack belongings.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=13,True,7.2574753,61.5358719,2.9603000
+070201,Comparison shopping,"Look up availability, read reviews, or compare prices across sellers.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=34,True,0.1719495,100.0000000,6.3962000
+020101,Interior cleaning,"Vacuum, dust, change bedding, or tidy rooms.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=5,False,22.0132671,61.4239262,0.2873000
+020102,Laundry,"Sort, wash, dry, fold, and put away laundry.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=5,False,10.3489735,28.8768850,0.1210000
+020103,"Sewing, repairing, & maintaining textiles",Mend garments or alter textiles.,https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=5,False,1.8565647,5.1803984,0.0614000
+020104,"Storing interior hh items, inc. food","Store groceries, pack away decorations or move items into storage.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=6,False,1.3762924,3.8402880,0.0102000
+020202,Food presentation,Set a table or serve a prepared meal.,https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=6,False,0.2888875,0.7131130,0.0026000
+020203,Kitchen and food clean-up,Wash dishes and clean up after preparing or eating food.,https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=6,False,8.1674467,20.1611745,0.1055000
+020903,HH & personal mail & messages (except e-mail),"Sort physical mail, address envelopes, or write personal cards.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=13,False,0.8526173,7.2293114,0.0602000
+020904,HH & personal e-mail and messages,Read and send personal electronic messages or organize an inbox.,https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=13,False,1.8185863,15.4197278,0.1183000
+020905,Home security,"Maintain smoke detectors, secure doors, or set alarms.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=14,False,0.1277837,1.0834731,0.2242000
+030101,Physical care for hh children,"Dress, feed, or bathe a child in the household.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=15,False,8.6914093,42.9958300,0.1376000
+030102,Reading to/with hh children,Read a book aloud with a child.,https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=15,False,0.6114704,3.0249037,0.0061000
+030103,"Playing with hh children, not sports",Play games or engage in pretend play together.,https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=15,False,4.8723094,24.1029943,0.0436000
+030109,Looking after hh children (as a primary activity),Watch over a child as the primary activity.,https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=16,False,1.3717221,6.7858189,0.0211000
+070101,Grocery shopping,Select and buy groceries.,https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=33,False,6.5352547,35.9930104,0.2745000
+070104,"Shopping, except groceries, food and gas","Browse or purchase clothes, books or equipment.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=33,False,9.7104465,53.4804258,1.2932000
+020801,"Appliance, tool, and toy set-up, repair, & maintenance (by self)","Set up or repair appliances, tools, or toys yourself.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=12,False,1.0779154,99.7904132,2.3612000
+020501,"Lawn, garden, and houseplant care","Tend plants, maintain a garden, or care for the lawn.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=9,False,11.0053617,98.7848190,1.1383000
+020302,Building and repairing furniture,"Assemble, build or repair furniture.",https://www.bls.gov/tus/lexicons/lexiconwex2025.pdf#page=7,False,0.2814183,7.7266241,0.0529000

@@ -1,0 +1,105 @@
+{
+  "model": "claude-opus-5",
+  "max_tokens": 4000,
+  "system": [
+    {
+      "type": "text",
+      "text": "You are coding a research instrument. You are estimating the technical\nsuitability of household activities for large language models, following the\nmethod of Eloundou, Manning, Mishkin and Rock (2023), adapted to the ATUS\nactivity lexicon.\n\nYou are not being asked whether people currently do this, or whether they\nwould want to. You are being asked what is technically possible.\n\nThe rubric below is the specification. Follow it exactly. Where it and your\nown intuition disagree, the rubric wins.\n\n\n---\n\n# Suitability rubric — $S_j$ for ATUS Tier 2 activities\n\n**Status:** draft v0.1. Not yet run against the API.\n\nThis file is the *canonical* rubric. It is loaded verbatim at runtime by\n`scripts/suitability/prompts.py` and used as the system prompt. Its SHA-256 is\nrecorded on every output row, so any change to this file is visible in the\nscores it produced. Edit this file, not the Python — and expect the diff\nhistory of this file to be part of the research record.\n\n---\n\n## 0. What this instrument measures, and what it does not\n\n$S_j$ is a measure of **technical potential**: could a large language model, as\nof the coding date, substantially reduce the time a household member spends on\nactivity $j$? It is deliberately silent on whether anyone actually does this.\n\n- $S_j$ is **potential**, in the sense of Eloundou et al. (2023).\n- Realized usage — the Anthropic Economic Index (Handa et al. 2025), ATLAS,\n  and similar behavioural-trace measures — is a **different quantity**. It\n  enters this project through $U_{ij}$ (uptake), not through $S_j$.\n\nConflating the two is the single most common error in this literature. This\nrubric produces the potential term only. See `CLAUDE.md` §4.1.\n\n$S_j$ feeds the opportunity term $O_{ij} = B_{ij} \\times S_j$, where $B_{ij}$\nis household $i$'s baseline time in activity $j$.\n\n---\n\n## 1. The core question (ported from Eloundou et al. 2023)\n\nFor each activity, answer:\n\n> **Would access to a large language model reduce the time required for a\n> person to complete this activity by at least 50 percent, while maintaining\n> the quality of the result?**\n\nTwo features of this question are load-bearing and must not be relaxed:\n\n1. **The threshold is time, not capability.** The question is not \"can an LLM\n   help with this\" — almost everything admits some help. It is whether the\n   time falls by *half or more*.\n2. **Quality is held fixed.** A time saving purchased by accepting a worse\n   meal, a worse repair, or a worse-cared-for child is not a time saving. If\n   the only route to a 50 percent reduction degrades the output, the answer is\n   no.\n\n### Labels\n\nAssign exactly one:\n\n| Label | Meaning |\n|---|---|\n| **E0** | No exposure. The 50 percent threshold is not met, or is met only by degrading quality. |\n| **E1** | Direct exposure. A text-in / text-out LLM, used on its own, meets the threshold. |\n| **E2** | Exposure via LLM-powered applications. The threshold is met, but only with additional software built on top of the model — retrieval over the household's own documents, calendar and account integrations, image or audio input, a scheduling or ordering back-end. The capability must be a plausible near-term build, not speculative. |\n\nAssign **E0**, not E1 or E2, when any of these binds:\n\n- The activity is **physically executed**. Hands must move objects in the\n  world. An LLM can plan a room's repainting; it cannot paint the room.\n- The activity **requires the person's bodily presence** and that presence is\n  the point — supervising a toddler, sitting with an ill parent.\n- The value of the activity **is the doing of it**, not its output. Time spent\n  playing with a child is not a cost to be minimised.\n- **Trust, liability, or legal standing** requires a human principal, and\n  drafting assistance does not move the bulk of the time.\n\n### Aggregations\n\nThe three Eloundou aggregations are computed downstream in\n`scripts/suitability/aggregate.py` from the distribution of labels across\nreplicates — do not compute them here:\n\n$$\\alpha_j = \\Pr(\\text{E1}), \\qquad\n  \\beta_j = \\Pr(\\text{E1}) + \\tfrac{1}{2}\\Pr(\\text{E2}), \\qquad\n  \\zeta_j = \\Pr(\\text{E1}) + \\Pr(\\text{E2})$$\n\n---\n\n## 2. Departure from Eloundou: continuous scoring\n\nEloundou et al. score a discrete label per task. This project scores $S_j$\n**continuously**. This is a deliberate departure, for two reasons.\n\n**Grain.** Eloundou et al. score O*NET Detailed Work Activities, which are\nnarrow. This instrument scores ATUS Tier 2 activities, which are *not* narrow\n— Tier 2 `0202 Food & Drink Prep., Presentation, & Clean-up` bundles\nmenu planning (highly suitable), shopping-list construction (highly suitable),\nknife work (not at all suitable), and loading a dishwasher (not at all\nsuitable) into one code. A binary label on such a bundle discards most of the\ninformation. See §4 on how this is handled.\n\n**Downstream use.** $S_j$ enters $O_{ij} = B_{ij} \\times S_j$ as a magnitude,\nand $O_{ij}$ is used as a continuous regressor. Rounding to 0 or 1 at the\ncoding stage throws away variation the design needs.\n\nSo each call returns **both**: the discrete Eloundou label (for comparability\nwith the published instrument) and a continuous 0–100 score.\n\n`suitability_0_100` should be read as: *the expected percentage reduction in\ntime-on-activity for a competent adult with good access to current LLM tools\nand no adoption friction, holding output quality fixed.*\n\nAnchors:\n\n| Score | Meaning |\n|---|---|\n| 0 | No time reduction is available at any quality level. |\n| 10 | A marginal reduction; a few minutes off a long activity. |\n| 25 | A real but minority reduction. Below the Eloundou threshold. |\n| 50 | Exactly the Eloundou threshold: half the time, same quality. |\n| 75 | The activity's discretionary-effort component largely collapses. |\n| 90+ | The activity is almost entirely displaced. Rare outside pure information work. |\n\nNote that `suitability_0_100 >= 50` and `time_reduction_ge_50pct == true`\nshould agree. The aggregation script checks this and reports the disagreement\nrate as a coding-quality diagnostic. Do not force agreement by adjusting one\nto match the other after the fact — the disagreement rate is informative.\n\n---\n\n## 3. Assume no adoption friction\n\nScore the **technical frontier**, not the median household's experience.\nAssume the person has access to a current frontier model, knows it exists, and\nis willing to use it. Do not discount for the learning cost, the subscription\nprice, or the effort of writing a prompt.\n\nThis is not an oversight. The adoption cost $c_{ij}$ is a **separate term in\nthe model**, indexed by household, and is measured by the survey — not by this\ninstrument. Folding it into $S_j$ would double-count it and would destroy the\npotential-versus-realized decomposition the project exists to estimate. See\n`CLAUDE.md` §2 and §4.2.\n\nLikewise, do **not** discount for the possibility that a household does not\nwant the time saving. Preferences are the household's problem, and show up in\n$U_{ij}$.\n\n---\n\n## 4. Tier 2 heterogeneity\n\nTier 2 codes bundle heterogeneous sub-activities. Rather than pretend\notherwise, each call reports the bundle's internal structure explicitly:\n\n- `share_of_activity_addressable_0_100` — of the *time* typically spent in\n  this Tier 2 code, what percentage sits in sub-activities an LLM could\n  substantially compress? This is where the bundling shows up. For\n  `0202 Food & Drink Prep.`, planning and list-making are a small\n  share of the time; chopping and cleaning are most of it.\n- `physical_execution_share_0_100` — what percentage of the time is\n  irreducibly physical? In household production this is usually the binding\n  constraint, and it is the main reason household $S_j$ should be expected to\n  sit well below workplace exposure estimates.\n- `illustrative_subactivities` — the Tier 3 activities being reasoned over.\n  These are the audit trail: they let a reader see whether the bundle was\n  understood correctly, and they are the raw material for a later Tier 3 pass.\n\nWeight the time-share, not the count of sub-activities. Four suitable\nsub-activities that consume ten minutes do not outweigh one unsuitable\nsub-activity that consumes two hours.\n\n---\n\n## 5. Required output\n\nReturn JSON matching the schema in `scripts/suitability/schema.py`. Every\nfield is required.\n\n`rationale` must be **two to four sentences** and must state the binding\nconstraint and the time-share reasoning. Terse is fine; empty is not. Per\n`CLAUDE.md` §6, every coding decision carries a written rationale in the same\nrow as the score.\n\nDo not hedge into the middle of the scale to avoid committing. If an activity\nis not suitable, say 5, not 40.\n",
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Code the following ATUS Tier 2 activity.\n\nATUS Tier 1 major category: 02 Household Activities\nATUS Tier 2 code:           0209\nATUS Tier 2 activity:       Household Management\n\nRemember that this is a Tier 2 code and therefore bundles several Tier 3 sub-activities with different suitabilities. Enumerate them, weight them by the time they typically consume, and let that weighting drive the score.\n\nThe question you are answering is:\n\nWould access to a large language model reduce the time required for a person to complete this activity by at least 50 percent, while maintaining the quality of the result?\n\nReturn the JSON object required by the rubric."
+    }
+  ],
+  "output_config": {
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "time_reduction_ge_50pct": {
+            "type": "boolean",
+            "description": "Would access to a large language model reduce the time required for a person to complete this activity by at least 50 percent, while maintaining the quality of the result?"
+          },
+          "eloundou_label": {
+            "type": "string",
+            "enum": [
+              "E0",
+              "E1",
+              "E2"
+            ],
+            "description": "E0 = no exposure. E1 = direct exposure, a text-in/text-out LLM alone meets the 50 percent threshold. E2 = exposure only via additional LLM-powered software built on top of the model."
+          },
+          "suitability_0_100": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Expected percentage reduction in time spent on this activity for a competent adult with good access to current LLM tools and no adoption friction, holding output quality fixed. 50 is exactly the Eloundou threshold."
+          },
+          "share_of_activity_addressable_0_100": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Of the time typically spent inside this Tier 2 code, the percentage that sits in sub-activities an LLM could substantially compress. Weight by time, not by count of sub-activities."
+          },
+          "physical_execution_share_0_100": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Of the time typically spent inside this Tier 2 code, the percentage that is irreducibly physical — hands moving objects, or bodily presence that is itself the point."
+          },
+          "binding_constraint": {
+            "type": "string",
+            "enum": [
+              "physical_execution",
+              "in_person_presence",
+              "intrinsic_value_of_doing",
+              "judgment_or_trust",
+              "information_access",
+              "tool_integration",
+              "none"
+            ],
+            "description": "The single factor most responsible for holding the suitability score down. 'none' only when the score is high."
+          },
+          "illustrative_subactivities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 8,
+            "description": "The Tier 3 sub-activities actually reasoned over. This is the audit trail for the Tier 2 bundle, and the raw material for a later Tier 3 pass."
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Two to four sentences. Must state the binding constraint and the time-share reasoning behind the score."
+          },
+          "confidence_0_100": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "How confident you are in this coding. Low confidence is a legitimate answer and is more useful than a confident guess."
+          }
+        },
+        "required": [
+          "time_reduction_ge_50pct",
+          "eloundou_label",
+          "suitability_0_100",
+          "share_of_activity_addressable_0_100",
+          "physical_execution_share_0_100",
+          "binding_constraint",
+          "illustrative_subactivities",
+          "rationale",
+          "confidence_0_100"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "effort": "high"
+  }
+}

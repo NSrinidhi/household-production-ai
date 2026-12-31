@@ -1,0 +1,108 @@
+code,post_minutes,positive_code_days,largest_component,largest_pct,max_pre_post_pp,max_sex_gap_pp
+0101,542.79210,23544,Sleeping,99.24299,0.28757,0.25909
+0102,40.85534,16883,"Washing, dressing and grooming oneself",99.98109,0.05170,0.02266
+0103,4.05453,1886,Health-related self care,98.55394,4.80329,2.93243
+0104,0.15738,50,Personal/Private activities,97.31682,1.56100,6.61355
+0105,0.00117,1,Personal emergencies,100.00000,0.00000,
+0199,0.00193,2,"Personal care, n.e.c.*",100.00000,0.00000,0.00000
+0201,35.83826,12107,Interior cleaning,61.42393,3.37989,11.66497
+0202,40.51077,20147,Food and drink preparation,79.12250,1.16947,5.67964
+0203,3.64219,748,"Interior arrangement, decoration, & repairs",77.49528,3.28677,14.99243
+0204,3.47923,708,Exterior cleaning,59.82064,11.42828,12.71212
+0205,11.14074,2763,"Lawn, garden, and houseplant care",98.78482,0.82877,0.04637
+0206,8.85391,4869,Care for animals and pets (not veterinary care),99.46696,0.12359,0.25244
+0207,2.10983,545,Vehicle repair and maintenance (by self),99.20519,0.17789,0.61477
+0208,1.08018,372,"Appliance, tool, and toy set-up, repair, & maintenance (by self)",99.79041,1.14328,0.85322
+0209,11.79389,6791,Household & personal organization and planning,61.53587,2.47671,8.27605
+0299,0.22034,26,"Household activities, n.e.c.*",100.00000,0.00000,0.00000
+0301,20.21454,7130,Physical care for hh children,42.99583,4.44916,16.32203
+0302,1.52860,397,Homework (hh children),66.46797,14.66531,30.80606
+0303,0.62653,183,Obtaining medical care for hh children,54.40331,25.35207,10.28620
+0304,1.81803,611,Physical care for hh adults,50.10358,6.35209,18.17666
+0305,0.90827,673,Waiting associated with helping hh adults,36.20467,11.18189,5.75405
+0399,0.02365,3,"Caring for & helping hh members, n.e.c.*",100.00000,0.00000,0.00000
+0401,3.25301,1118,"Playing with nonhh children, not sports",35.18842,13.08837,22.32069
+0402,0.05786,21,Homework (nonhh children),46.46324,17.98069,62.98809
+0403,0.02182,9,Obtaining medical care for nonhh children,83.05559,49.02317,13.23676
+0404,0.80346,224,Physical care for nonhh adults,33.24760,10.73119,35.63493
+0405,3.06710,1496,House & lawn maintenance & repair assistance for nonhh adults,25.62537,6.88869,33.36622
+0499,0.01807,3,"Caring for & helping nonhh members, n.e.c.*",100.00000,0.00000,0.00000
+0501,188.43277,7478,"Work, main job",97.54803,0.03149,0.06110
+0502,0.09692,29,"Socializing, relaxing, and leisure as part of job",61.47518,18.41790,22.87139
+0503,1.66468,222,"Other income-generating activities, n.e.c.*",45.89366,18.83410,16.98637
+0504,1.61072,172,Job search activities,90.81918,2.21860,5.44021
+0599,0.05195,2,"Work and work-related activities, n.e.c.*",100.00000,0.00000,
+0601,12.81736,382,"Taking class for degree, certification, or licensure",95.96145,1.88421,1.66114
+0602,0.19103,15,Extracurricular music & performance activities,47.74245,24.00470,54.15438
+0603,10.42142,682,"Research/homework for class for degree, certification, or licensure",94.97557,1.08371,0.88197
+0604,0.17173,19,"Administrative activities: class for degree, certification, or licensure",80.11740,9.66656,58.10341
+0699,0.13749,7,"Education, n.e.c.*",100.00000,0.00000,0.00000
+0701,18.15701,10977,"Shopping, except groceries, food and gas",53.48043,5.69830,4.32912
+0702,0.17195,50,Comparison shopping,100.00000,0.00000,0.00000
+0703,0.00000,0,,,,
+0799,0.00000,0,,,,
+0801,0.00607,11,Using paid childcare services,79.16026,20.83974,7.69245
+0802,0.37873,337,Banking,57.96193,15.82078,27.14218
+0803,0.04468,15,Using legal services,69.99901,19.17560,28.81422
+0804,3.66542,940,Using health and care services outside the home,88.74965,4.22279,6.49661
+0805,1.11447,362,Using personal care services,95.75766,0.43968,8.02227
+0806,0.14823,50,Activities rel. to purchasing/selling real estate,99.58994,0.41006,0.87526
+0807,0.18464,66,Using veterinary services,71.42003,4.28116,10.10132
+0808,0.00014,1,Security procedures rel. to professional/personal svcs.,100.00000,,
+0899,0.00720,6,"Professional and personal services, n.e.c.*",100.00000,0.00000,0.00000
+0901,0.03635,49,Using clothing repair and cleaning services,64.99719,28.75204,39.47429
+0902,0.35171,124,Using home maint/repair/décor/construction svcs,59.03247,3.34541,13.21212
+0903,0.03993,48,Using pet services,91.13897,16.89027,1.04103
+0904,0.03417,22,Using lawn and garden services,98.62617,24.45413,0.99712
+0905,0.39874,225,Using vehicle maintenance or repair services,62.88501,13.50985,2.24127
+0999,0.00757,3,"Using household services, n.e.c.*",100.00000,0.00000,0.00000
+1001,0.08841,49,"Obtaining licenses & paying fines, fees, taxes",63.41163,11.23524,18.16511
+1002,0.14296,33,Civic obligations & participation,93.12992,7.55482,19.14444
+1003,0.04349,14,Waiting associated with using government services,86.19754,30.23758,9.91944
+1004,0.00000,0,,,,
+1099,0.00000,0,,,,
+1101,66.81549,21535,Eating and drinking,100.00000,0.00000,0.00000
+1102,0.27956,284,Waiting associated w/eating & drinking,96.05523,3.30913,7.61448
+1199,0.00000,0,,,,
+1201,31.19882,6613,Socializing and communicating with others,100.00000,0.01246,0.00000
+1202,3.62231,563,Attending or hosting parties/receptions/ceremonies,86.71243,5.75736,1.65098
+1203,237.38546,33810,Television and movies (not religious),66.27805,4.67634,6.27993
+1204,3.52517,618,"Arts and entertainment, n.e.c.*",37.20168,7.85584,17.47885
+1205,0.06823,44,Waiting assoc. w/socializing & communicating,50.87037,31.45670,35.09210
+1299,0.01992,4,"Socializing, relaxing, and leisure, n.e.c.*",100.00000,0.00000,0.00000
+1301,19.38504,5905,Walking,23.80775,10.41279,31.23563
+1302,1.68425,230,Watching football,20.66681,21.00963,36.31768
+1303,0.05035,27,Waiting related to playing sports or exercising,71.41855,11.85314,29.84860
+1304,0.00000,0,,,,
+1399,0.01183,5,"Sports, exercise, & recreation, n.e.c.*",100.00000,0.00000,0.00000
+1401,7.62877,2896,Attending religious services,53.93010,6.04096,2.12607
+1499,0.02402,8,"Religious and spiritual activities, n.e.c.*",100.00000,0.00000,0.00000
+1501,1.42601,547,Computer use,31.93382,9.48158,13.63170
+1502,1.95958,415,"Teaching, leading, counseling, mentoring",44.79943,6.69983,20.47901
+1503,0.23194,93,"Indoor & outdoor maintenance, repair, & clean-up",93.25141,5.59829,11.08942
+1504,0.82159,141,Serving at volunteer events & cultural activities,69.49362,16.03488,8.31737
+1505,0.80035,162,"Attending meetings, conferences, & training",100.00000,1.21587,0.00000
+1506,0.07812,12,Public health activities,59.61920,53.72656,71.23856
+1599,1.45784,299,"Volunteer activities, n.e.c.*",100.00000,0.00000,0.00000
+1601,7.07702,3093,"Telephone calls to/from friends, neighbors, or acquaintances",49.57964,6.31811,9.96002
+1699,0.85414,390,"Telephone calls, n.e.c.*",100.00000,0.00000,0.00000
+1801,0.80429,393,Travel related to personal care,100.00000,0.24067,0.00000
+1802,2.46566,1738,Travel related to household activities,100.00000,0.00000,0.00000
+1803,4.92730,2091,Travel related to caring for and helping hh children,76.93168,0.15857,14.39021
+1804,2.56307,1615,Travel related to caring for and helping nonhh adults,73.93276,0.15975,10.57141
+1805,14.16060,4804,Travel related to working,98.54973,0.56000,0.98988
+1806,1.33137,321,Travel related to taking class,87.80208,8.67857,2.30156
+1807,12.72420,9182,Travel related to shopping (except grocery shopping),71.57516,4.29840,5.31679
+1808,2.35535,1409,Travel related to using medical services,61.57863,5.10520,12.58031
+1809,0.41485,317,Travel related to using vehicle maintenance & repair services,73.08348,3.78351,2.14646
+1810,0.12894,71,Travel related to using government services,55.75696,7.38397,9.05938
+1811,5.85940,4050,Travel related to eating and drinking,100.00000,0.00000,0.00000
+1812,7.72730,5026,Travel related to socializing and communicating,53.27012,1.28647,6.45449
+1813,2.88098,2010,Travel related to participating in sports/exercise/recreation,84.19861,3.19557,0.82009
+1814,1.10577,1265,Travel related to religious/spiritual practices,100.00000,0.70056,0.00000
+1815,0.84568,756,Travel related to volunteering,94.86158,1.21728,0.29096
+1816,0.10289,97,Travel related to phone calls,98.91392,0.59612,1.95059
+1818,0.14307,60,Security procedures related to traveling,100.00000,10.21060,0.00000
+1899,2.61554,811,"Traveling, n.e.c.*",100.00000,0.00000,0.00000
+5001,10.91800,3972,Insufficient detail in verbatim,61.06256,7.67984,5.90704
+5099,0.02927,2,"Data codes, n.e.c.*",100.00000,,0.00000

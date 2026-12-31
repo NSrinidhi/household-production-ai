@@ -1,0 +1,111 @@
+Tier 2 code,Major category,Activity,Scope,Dry run
+0101,Personal Care,Sleeping,personal_or_leisure,Included
+0102,Personal Care,Grooming,personal_or_leisure,Included
+0103,Personal Care,Health-related Self Care,personal_or_leisure,Included
+0104,Personal Care,Personal Activities,personal_or_leisure,Included
+0105,Personal Care,Personal Care Emergencies,personal_or_leisure,Included
+0199,Personal Care,"Personal Care, n.e.c.*",personal_or_leisure,Included
+0201,Household Activities,Housework,household_production,Included
+0202,Household Activities,"Food & Drink Prep., Presentation, & Clean-up",household_production,Included
+0203,Household Activities,"Interior Maintenance, Repair, & Decoration",household_production,Included
+0204,Household Activities,"Exterior Maintenance, Repair, & Decoration",household_production,Included
+0205,Household Activities,"Lawn, Garden, and Houseplants",household_production,Included
+0206,Household Activities,Animals and Pets,household_production,Included
+0207,Household Activities,Vehicles,household_production,Included
+0208,Household Activities,"Appliances, Tools, and Toys",household_production,Included
+0209,Household Activities,Household Management,household_production,Included
+0299,Household Activities,"Household Activities, n.e.c.*",household_production,Included
+0301,Caring For &,Caring For & Helping HH Children,household_production,Included
+0302,Caring For &,Activities Related to HH Children's Education,household_production,Included
+0303,Caring For &,Activities Related to HH Children's Health,household_production,Included
+0304,Caring For &,Caring for Household Adults,household_production,Included
+0305,Caring For &,Helping Household Adults,household_production,Included
+0399,Caring For &,"Caring For & Helping HH Members, n.e.c.*",household_production,Included
+0401,Caring For &,Caring For & Helping NonHH Children,nonmarket_other,Included
+0402,Caring For &,Activities Related to Nonhh Children's Education,nonmarket_other,Included
+0403,Caring For &,Activities Related to Nonhh Children's Health,nonmarket_other,Included
+0404,Caring For &,Caring for Nonhousehold Adults,nonmarket_other,Included
+0405,Caring For &,Helping Nonhousehold Adults,nonmarket_other,Included
+0499,Caring For &,"Caring For & Helping NonHH Members, n.e.c.*",nonmarket_other,Included
+0501,Work & Work,Working,market_work,Included
+0502,Work & Work,Work-Related Activities,market_work,Included
+0503,Work & Work,Other Income-generating Activities,market_work,Included
+0504,Work & Work,Job Search and Interviewing,market_work,Included
+0599,Work & Work,"Work and Work-Related Activities, n.e.c.*",market_work,Included
+0601,Education,Taking Class,personal_or_leisure,Included
+0602,Education,Extracurricular School Activities (Except Sports),personal_or_leisure,Included
+0603,Education,Research/Homework,personal_or_leisure,Included
+0604,Education,Registration/Administrative activities,personal_or_leisure,Included
+0699,Education,"Education, n.e.c.*",personal_or_leisure,Included
+0701,Consumer Purchases,"Shopping (Store, Telephone, Internet)",household_production,Included
+0702,Consumer Purchases,Researching Purchases,household_production,Included
+0703,Consumer Purchases,Security Procedures Rel. to Consumer Purchases,household_production,Included
+0799,Consumer Purchases,"Consumer Purchases, n.e.c.*",household_production,Included
+0801,Professional,Childcare Services,household_production,Included
+0802,Professional,Financial Services and Banking,household_production,Included
+0803,Professional,Legal Services,household_production,Included
+0804,Professional,Medical and Care Services,household_production,Included
+0805,Professional,Personal Care Services,household_production,Included
+0806,Professional,Real Estate,household_production,Included
+0807,Professional,Veterinary Services (excluding grooming),household_production,Included
+0808,Professional,Security Procedures Rel. to Professional/Personal Svcs.,household_production,Included
+0899,Professional,"Professional and Personal Services, n.e.c.*",household_production,Included
+0901,Household Services,Household Services (not done by self),household_production,Included
+0902,Household Services,Home Maint/Repair/D�cor/Construction (not done by self),household_production,Included
+0903,Household Services,"Pet Services (not done by self, not vet)",household_production,Included
+0904,Household Services,Lawn & Garden Services (not done by self),household_production,Included
+0905,Household Services,Vehicle Maint. & Repair Services (not done by self),household_production,Included
+0999,Household Services,"Household Services, n.e.c.*",household_production,Included
+1001,Government,Using Government Services,household_production,Included
+1002,Government,Civic Obligations & Participation,household_production,Included
+1003,Government,Waiting Associated w/Govt Svcs or Civic Obligations,household_production,Included
+1004,Government,Security Procedures Rel. to Govt Svcs/Civic Obligations,household_production,Included
+1099,Government,"Government Services, n.e.c.*",household_production,Included
+1101,Eating and Drinking,Eating and Drinking,personal_or_leisure,Included
+1102,Eating and Drinking,Waiting associated with eating & drinking,personal_or_leisure,Included
+1199,Eating and Drinking,"Eating and Drinking, n.e.c.*",personal_or_leisure,Included
+1201,"Socializing, Relaxing, and Leisure",Socializing and Communicating,personal_or_leisure,Included
+1202,"Socializing, Relaxing, and Leisure",Attending or Hosting Social Events,personal_or_leisure,Included
+1203,"Socializing, Relaxing, and Leisure",Relaxing and Leisure,personal_or_leisure,Included
+1204,"Socializing, Relaxing, and Leisure",Arts and Entertainment (other than sports),personal_or_leisure,Included
+1205,"Socializing, Relaxing, and Leisure","Waiting Associated with Socializing, Relaxing, and Leisure",personal_or_leisure,Included
+1299,"Socializing, Relaxing, and Leisure","Socializing, Relaxing, and Leisure, n.e.c.*",personal_or_leisure,Included
+1301,"Sports, Exercise, and Recreation","Participating in Sports, Exercise, or Recreation",personal_or_leisure,Included
+1302,"Sports, Exercise, and Recreation",Attending Sporting/Recreational Events,personal_or_leisure,Included
+1303,"Sports, Exercise, and Recreation","Waiting Associated with Sports, Exercise, & Recreation",personal_or_leisure,Included
+1304,"Sports, Exercise, and Recreation","Security Procedures Rel. to Sports, Exercise, & Recreation",personal_or_leisure,Included
+1399,"Sports, Exercise, and Recreation","Sports, Exercise, & Recreation, n.e.c.*",personal_or_leisure,Included
+1401,Religious and Spiritual Activities,Religious/Spiritual Practices,personal_or_leisure,Included
+1499,Religious and Spiritual Activities,"Religious and Spiritual Activities, n.e.c.*",personal_or_leisure,Included
+1501,Volunteer Activities,Administrative & Support Activities,nonmarket_other,Included
+1502,Volunteer Activities,Social Service & Care Activities (Except Medical),nonmarket_other,Included
+1503,Volunteer Activities,"Indoor & Outdoor Maintenance, Building, & Clean-up Activities",nonmarket_other,Included
+1504,Volunteer Activities,Participating in Performance & Cultural Activities,nonmarket_other,Included
+1505,Volunteer Activities,"Attending Meetings, Conferences, & Training",nonmarket_other,Included
+1506,Volunteer Activities,Public Health & Safety Activities,nonmarket_other,Included
+1507,Volunteer Activities,Waiting Associated with Volunteer Activities,nonmarket_other,Included
+1508,Volunteer Activities,Security Procedures related to volunteer activities,nonmarket_other,Included
+1599,Volunteer Activities,"Volunteer Activities, n.e.c.*",nonmarket_other,Included
+1601,Telephone Calls,Telephone Calls (to or from),household_production,Included
+1602,Telephone Calls,Waiting Associated with Telephone Calls,household_production,Included
+1699,Telephone Calls,"Telephone Calls, n.e.c.*",household_production,Included
+1801,Traveling,Travel,travel,Excluded
+1802,Traveling,Travel,travel,Excluded
+1803,Traveling,Travel,travel,Excluded
+1804,Traveling,Travel,travel,Excluded
+1805,Traveling,Travel Related,travel,Excluded
+1806,Traveling,Travel Related,travel,Excluded
+1807,Traveling,Travel Related,travel,Excluded
+1808,Traveling,Travel Related,travel,Excluded
+1809,Traveling,Travel Related,travel,Excluded
+1810,Traveling,Travel Related,travel,Excluded
+1811,Traveling,Travel Related,travel,Excluded
+1812,Traveling,Travel Related,travel,Excluded
+1813,Traveling,Travel Related,travel,Excluded
+1814,Traveling,Travel Related to Religious/Spiritual Activities,travel,Excluded
+1815,Traveling,Travel Related to Volunteer Activities,travel,Excluded
+1816,Traveling,Travel Related to Telephone Calls,travel,Excluded
+1818,Traveling,Security Procedures Related to Traveling,travel,Excluded
+1899,Traveling,"Traveling, n.e.c.*",travel,Excluded
+5001,Data Codes,Unable to Code,data_code,Excluded
+5099,Data Codes,"Data codes, n.e.c.*",data_code,Excluded
